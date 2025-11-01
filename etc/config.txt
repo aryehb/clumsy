@@ -25,3 +25,14 @@ ipv6 all: ipv6
 
 # you can add your usual filters here for your own use:
 #http requests ONLY(data transmit on other ports): outbound and tcp.DstPort == 80
+
+# packet length specific filters
+small packets only: length <= 128
+large packets only: length >= 1024
+mtu-sized packets: length >= 1460 and length <= 1500
+ping packets: icmp and length <= 84
+
+# TLS/SSL specific filters  
+https traffic only: tcp and (tcp.DstPort == 443 or tcp.SrcPort == 443)
+tls handshake packets: tcp.DstPort == 443 and tcp.Payload[0] == 0x16
+all secure traffic: tcp and (tcp.DstPort == 443 or tcp.DstPort == 993 or tcp.DstPort == 995)
